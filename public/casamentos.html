@@ -123,7 +123,7 @@ header>div>a img{height:28px !important}
 <a href="/" aria-label="Voltar para a home" style="display: flex; align-items: center"><img src="/assets/19400092513bf2d17539bf1791fc37e4.png" alt="Cynder Filmes" style="height: 36px; width: auto; display: block"></a>
 <nav class="cy-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <a class="cy-navp" href="/">Início</a>
-<a class="cy-navp" href="/#servicos">Serviços</a>
+<a class="cy-navp" href="/#servicos" onClick="{{ irServicos }}">Serviços</a>
 <a class="cy-navp" href="/trabalhos">Trabalhos</a>
 <a class="cy-navp on" href="/casamentos" aria-current="page">Casamentos</a>
 <a class="cy-navp" href="/sobre">Sobre</a>
@@ -323,6 +323,7 @@ class Component extends DCLogic {
       };
     });
     return {
+      irServicos: () => { try { sessionStorage.setItem('cyGoto', 'servicos'); } catch (e) {} },
       zap: 'https://wa.me/5554994270505?text=' + encodeURIComponent('Olá, Cynder! Vamos casar e queremos conversar sobre o filme do nosso casamento.'),
       zapLista: 'https://wa.me/5554994270505?text=' + encodeURIComponent(msg),
       fotos: fotos,

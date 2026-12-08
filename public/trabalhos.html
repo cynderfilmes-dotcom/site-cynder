@@ -162,7 +162,7 @@ header>div>a img{height:28px !important}
 <a href="/" aria-label="Voltar para a home" style="display: flex; align-items: center"><img src="/assets/19400092513bf2d17539bf1791fc37e4.png" alt="Cynder Filmes" style="height: 36px; width: auto; display: block"></a>
 <nav class="cy-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <a class="cy-navp" href="/">Início</a>
-<a class="cy-navp" href="/#servicos">Serviços</a>
+<a class="cy-navp" href="/#servicos" onClick="{{ irServicos }}">Serviços</a>
 <a class="cy-navp on" href="/trabalhos" aria-current="page">Trabalhos</a>
 <a class="cy-navp" href="/casamentos">Casamentos</a>
 <a class="cy-navp" href="/sobre">Sobre</a>
@@ -331,6 +331,7 @@ class Component extends DCLogic {
     const idx = this.state.aberto;
     const atual = idx >= 0 && idx < n ? lista[idx] : lista[0];
     return {
+      irServicos: () => { try { sessionStorage.setItem('cyGoto', 'servicos'); } catch (e) {} },
       moveGlow: (e) => { try { const g = e.currentTarget.querySelector('.cy-cursor'); if (g) { g.style.transform = 'translate3d(' + (e.clientX - 200) + 'px,' + (e.clientY - 200) + 'px,0)'; if (!g.classList.contains('on')) g.classList.add('on'); } } catch (err) {} },
       filtros: cats.filter((c) => c.id === 'todos' || todos.some((x) => x.c === c.id)).map((c) => {
         const on = c.id === f;

@@ -329,7 +329,7 @@ Arraste para girar · clique em um vídeo para assistir
 <section class="cy-dsec" style="background: #060505; padding: 0 32px 104px">
 <div class="cy-ddeco" aria-hidden="true"><div class="cy-st l1"></div><div class="cy-st l2"></div><div class="cy-st l3"></div><div class="cy-vig"></div></div>
 <div class="cy-in" style="max-width: 1240px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: #1A1918; border: 1px solid {{reelBorder}}; aspect-ratio: 16 / 9; position: relative; transition: border-color .4s ease, box-shadow .4s ease; box-shadow: {{reelShadow}}">
-<video data-src="/assets/ddd83ad15f4d70585eff62f7c65c8cd8.mp4" poster="/assets/9c0a854d38edc981d1d997d8e5c73188.jpg" preload="none" muted="" loop="" playsinline="" onCanPlay="{{ grabReel }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s ease; {{reelFilter}}"></video>
+<video data-src="/assets/efd32c9b5c6310f4a7f4d47cc865c4d3.mp4" poster="/assets/f4ab6316b76ffcabb3a89925fad81db6.jpg" preload="none" muted="" loop="" playsinline="" onCanPlay="{{ grabReel }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s ease; {{reelFilter}}"></video>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: {{reelVeil}}; transition: background .6s ease">
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}">
 <div style="font-size: clamp(36px, 6vw, 88px); font-weight: 900; letter-spacing: -0.04em; color: #F3EFE9; text-align: center; line-height: 0.95">SHOWREEL <span style="color: {{accent}}">2026</span></div>
@@ -727,13 +727,13 @@ class Component extends DCLogic {
     const B = '';
     const videos = [
       { t: 'Rota das Lavandas', cat: 'EMPRESA', d: 'Os campos roxos da Rota das Lavandas no vídeo mais visto da Cynder.', loop: '/assets/dd290322de9218ce27063c5fb6817441.mp4', src: '/assets/537c9afabf0f55b173316a2e50954261.mp4', poster: '/assets/1a0b21b322c49c5ed7a8f6fa608d9db5.jpg' },
+      { t: 'Cabanas da Bia', cat: 'EMPRESA', d: 'Um lugar que parece ter saído de um sonho, pertinho de Gramado.', loop: '/assets/f5d1864744a2ea0f8838f06f23b24c7e.mp4', src: '/assets/bef6d7bb68db9afed0eaae3f6404a790.mp4', poster: '/assets/a9b59bcf56031f9632b83da3004d8f2e.jpg' },
       { t: 'Mister Breno', cat: 'EMPRESA', d: 'Venha viver uma experiência única.', loop: '/assets/ca2995be3203472cbae80c7279735690.mp4', src: '/assets/615df5376abefaf9f945fad09d33be73.mp4', poster: '/assets/780775a3e8ec64f578fd565021595f0a.jpg' },
-      { t: 'Mercado Marina · Natal', cat: 'EMPRESA', d: 'Campanha de Natal com produtos da padaria feitos com carinho.', loop: '/assets/035ba8175ab14d726df74b8fb4075857.mp4', src: '/assets/8f4be5799b1254d0a62b602f7f6f987a.mp4', poster: '/assets/9248e0cee15f5ad0977b09212f6cf9ef.jpg' },
-      { t: 'Kny & Advogados', cat: 'EMPRESA', d: 'Auxílio-doença pelo Meu INSS, explicado passo a passo.', loop: '/assets/61edecb2df30563d39b3c5e354e949f6.mp4', src: '/assets/b1ee10c825a73222f9c25ffcf0a55369.mp4', poster: '/assets/497e0a8aca33fb934eda4dc03c5e0fd9.jpg' },
+      { t: 'Termocasa', cat: 'EMPRESA', d: 'Fogão com chapa de vitrocerâmica, sem medo: a dúvida respondida.', loop: '/assets/14519508b0b82ba2227c371183fa49f4.mp4', src: '/assets/33052a52b10eab66979bdc177d4db45a.mp4', poster: '/assets/0c32de4e162adaebfea216211e6ba040.jpg' },
+      { t: 'Floricultura Exemplo', cat: 'EMPRESA', d: 'Humor: era só pra pegar umas coisinhas na floricultura.', loop: '/assets/6ac1402a77222abc85f052d91de9b7af.mp4', src: '/assets/817a0c1cee078cd36ab89730ed18b4e3.mp4', poster: '/assets/a0b1a99719067d2aa90dabf67424e5ce.jpg' },
       { t: 'Festival Sabores da Colônia', cat: 'EVENTO', d: 'Cobertura do festival com imagens aéreas da cidade.', loop: '/assets/694667893394c9dcdc69944e347ecbf5.mp4', src: '/assets/9b76dcb1533bb33dc52e65e05f8ec9d3.mp4', poster: '/assets/2027f7b59d8387363c9be88423d793bc.jpg' },
-      { t: 'Ortobom Nova Petrópolis', cat: 'EMPRESA', d: 'Black Friday com os menores preços do ano.', loop: '/assets/db7a6e12a40d35c2577d60abb8bf572e.mp4', src: '/assets/e17ae349d0de6795e9f4b67398de4b2f.mp4', poster: '/assets/24c0607b56d4d5181ec8b56cc9ff7f03.jpg' },
-      { t: 'Pousada da Chácara', cat: 'EMPRESA', d: 'Acordar cercado de natureza: quartos, piscina e cada detalhe da pousada.', loop: '/assets/6f1d2ab17d1309e3009961d70f9fa3db.mp4', src: '/assets/053c5b7e1b0d1820ac6efea0b79f8090.mp4', poster: '/assets/e55dd47582a1daf937b16314ac2ba124.jpg' },
-      { t: 'Posto Ninho das Águias', cat: 'EMPRESA', d: 'Humor: o cliente que ia abastecer só R$ 20.', loop: '/assets/841b1dcedbef24c5a54f58e47cb6fafb.mp4', src: '/assets/ff4d17771c56371e7efb43db4e17c741.mp4', poster: '/assets/5952707b47d9df9a70743456ce1f6841.jpg' }
+      { t: 'Mercado Marina · Natal', cat: 'EMPRESA', d: 'Campanha de Natal com produtos da padaria feitos com carinho.', loop: '/assets/035ba8175ab14d726df74b8fb4075857.mp4', src: '/assets/8f4be5799b1254d0a62b602f7f6f987a.mp4', poster: '/assets/9248e0cee15f5ad0977b09212f6cf9ef.jpg' },
+      { t: 'Kny & Advogados', cat: 'EMPRESA', d: 'Auxílio-doença pelo Meu INSS, explicado passo a passo.', loop: '/assets/61edecb2df30563d39b3c5e354e949f6.mp4', src: '/assets/b1ee10c825a73222f9c25ffcf0a55369.mp4', poster: '/assets/497e0a8aca33fb934eda4dc03c5e0fd9.jpg' }
     ];
     const nV = videos.length;
     const step = 360 / nV;

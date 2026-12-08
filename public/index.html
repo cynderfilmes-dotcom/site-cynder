@@ -728,16 +728,16 @@ class Component extends DCLogic {
     const videos = [
       { t: 'Rota das Lavandas', cat: 'EMPRESA', d: 'Os campos roxos da Rota das Lavandas no vídeo mais visto da Cynder.', loop: '/assets/dd290322de9218ce27063c5fb6817441.mp4', src: '/assets/537c9afabf0f55b173316a2e50954261.mp4', poster: '/assets/1a0b21b322c49c5ed7a8f6fa608d9db5.jpg' },
       { t: 'Cabanas da Bia', cat: 'EMPRESA', d: 'Um lugar que parece ter saído de um sonho, pertinho de Gramado.', loop: '/assets/f5d1864744a2ea0f8838f06f23b24c7e.mp4', src: '/assets/bef6d7bb68db9afed0eaae3f6404a790.mp4', poster: '/assets/a9b59bcf56031f9632b83da3004d8f2e.jpg' },
-      { t: 'Mister Breno', cat: 'EMPRESA', d: 'Venha viver uma experiência única.', loop: '/assets/ca2995be3203472cbae80c7279735690.mp4', src: '/assets/615df5376abefaf9f945fad09d33be73.mp4', poster: '/assets/780775a3e8ec64f578fd565021595f0a.jpg' },
-      { t: 'Termocasa', cat: 'EMPRESA', d: 'Fogão com chapa de vitrocerâmica, sem medo: a dúvida respondida.', loop: '/assets/14519508b0b82ba2227c371183fa49f4.mp4', src: '/assets/33052a52b10eab66979bdc177d4db45a.mp4', poster: '/assets/0c32de4e162adaebfea216211e6ba040.jpg' },
-      { t: 'Floricultura Exemplo', cat: 'EMPRESA', d: 'Humor: era só pra pegar umas coisinhas na floricultura.', loop: '/assets/6ac1402a77222abc85f052d91de9b7af.mp4', src: '/assets/817a0c1cee078cd36ab89730ed18b4e3.mp4', poster: '/assets/a0b1a99719067d2aa90dabf67424e5ce.jpg' },
+      { t: 'Xico Imóveis · Nova Petrópolis', cat: 'IMÓVEIS', d: 'Do portal ao vale: Nova Petrópolis vista de cima.', loop: '/assets/5ca57cc940ea476a5ead4d9bb2ec56d3.mp4', src: '/assets/e73652052c2ad70cc813869534e77934.mp4', poster: '/assets/c6797e9858b9fed038af4c0f7bad309f.jpg' },
+      { fora3d: true, t: 'Termocasa', cat: 'EMPRESA', d: 'Fogão com chapa de vitrocerâmica, sem medo: a dúvida respondida.', loop: '/assets/14519508b0b82ba2227c371183fa49f4.mp4', src: '/assets/33052a52b10eab66979bdc177d4db45a.mp4', poster: '/assets/0c32de4e162adaebfea216211e6ba040.jpg' },
       { t: 'Festival Sabores da Colônia', cat: 'EVENTO', d: 'Cobertura do festival com imagens aéreas da cidade.', loop: '/assets/694667893394c9dcdc69944e347ecbf5.mp4', src: '/assets/9b76dcb1533bb33dc52e65e05f8ec9d3.mp4', poster: '/assets/2027f7b59d8387363c9be88423d793bc.jpg' },
       { t: 'Mercado Marina · Natal', cat: 'EMPRESA', d: 'Campanha de Natal com produtos da padaria feitos com carinho.', loop: '/assets/035ba8175ab14d726df74b8fb4075857.mp4', src: '/assets/8f4be5799b1254d0a62b602f7f6f987a.mp4', poster: '/assets/9248e0cee15f5ad0977b09212f6cf9ef.jpg' },
       { t: 'Kny & Advogados', cat: 'EMPRESA', d: 'Auxílio-doença pelo Meu INSS, explicado passo a passo.', loop: '/assets/61edecb2df30563d39b3c5e354e949f6.mp4', src: '/assets/b1ee10c825a73222f9c25ffcf0a55369.mp4', poster: '/assets/497e0a8aca33fb934eda4dc03c5e0fd9.jpg' }
     ];
     const nV = videos.length;
-    const step = 360 / nV;
-    const anel = videos.map((v, i) => ({ ...v, ang: (i * step).toFixed(2) + 'deg', open: () => { if (st.moved < 6) this.setState({ aberto: i }); } }));
+    const no3d = videos.map((v, i) => ({ v, i })).filter((x) => !x.v.fora3d);
+    const step = 360 / no3d.length;
+    const anel = no3d.map((x, k) => ({ ...x.v, ang: (k * step).toFixed(2) + 'deg', open: () => { if (st.moved < 6) this.setState({ aberto: x.i }); } }));
     const tiltX = st.hover ? ((st.my - 45) / 50) * -10 : -6;
     const idx = st.aberto;
 

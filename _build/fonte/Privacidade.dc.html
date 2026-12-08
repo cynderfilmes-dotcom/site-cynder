@@ -125,7 +125,7 @@ header>div>a img{height:28px !important}
 <a href="Main.dc.html" aria-label="Voltar para a home" style="display: flex; align-items: center"><img src="/_blob/19400092513bf2d17539bf1791fc37e4" alt="Cynder Filmes" style="height: 36px; width: auto; display: block"></a>
 <nav class="cy-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <a class="cy-navp" href="Main.dc.html">Início</a>
-<a class="cy-navp" href="Main.dc.html#servicos" onClick="{{ irServicos }}">Serviços</a>
+<a class="cy-navp" href="Main.dc.html#servicos">Serviços</a>
 <a class="cy-navp" href="Trabalhos.dc.html">Trabalhos</a>
 <a class="cy-navp" href="Casamentos.dc.html">Casamentos</a>
 <a class="cy-navp" href="Sobre.dc.html">Sobre</a>
@@ -194,7 +194,6 @@ header>div>a img{height:28px !important}
 class Component extends DCLogic {
   renderVals() {
     return {
-      irServicos: () => { try { sessionStorage.setItem('cyGoto', 'servicos'); } catch (e) {} },
       moveGlow: (e) => { try { const g = e.currentTarget.querySelector('.cy-cursor'); if (g) { g.style.transform = 'translate3d(' + (e.clientX - 200) + 'px,' + (e.clientY - 200) + 'px,0)'; if (!g.classList.contains('on')) g.classList.add('on'); } } catch (err) {} },
       zap: 'https://wa.me/5554994270505?text=Ol%C3%A1%2C%20Cynder!%20Quero%20chamar%20um%20or%C3%A7amento.'
     };

@@ -324,7 +324,7 @@ Arraste para girar · clique em um vídeo para assistir
 <section class="cy-dsec" style="background: #060505; padding: 0 32px 104px">
 <div class="cy-ddeco" aria-hidden="true"><div class="cy-st l1"></div><div class="cy-st l2"></div><div class="cy-st l3"></div><div class="cy-vig"></div></div>
 <div class="cy-in" style="max-width: 1240px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: #1A1918; border: 1px solid {{reelBorder}}; aspect-ratio: 16 / 9; position: relative; transition: border-color .4s ease, box-shadow .4s ease; box-shadow: {{reelShadow}}">
-<video data-src="/_blob/98a751ee550880556c8cb42877a132bd" poster="/_blob/b2d746260c636e8bbd334187583a541c" preload="none" muted="" loop="" playsinline="" onCanPlay="{{ grabReel }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s ease; {{reelFilter}}"></video>
+<video data-src="/_blob/1516e33b5cda382f9c7b7d5e1387cb36" poster="/_blob/9575124e952b93d5f668441d20b56477" preload="none" muted="" loop="" playsinline="" onCanPlay="{{ grabReel }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s ease; {{reelFilter}}"></video>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: {{reelVeil}}; transition: background .6s ease">
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}">
 <div style="font-size: clamp(36px, 6vw, 88px); font-weight: 900; letter-spacing: -0.04em; color: #F3EFE9; text-align: center; line-height: 0.95">SHOWREEL <span style="color: {{accent}}">2026</span></div>
@@ -721,13 +721,14 @@ class Component extends DCLogic {
     const st = this.state;
     const B = '/_blob/';
     const videos = [
-      { t: 'Casamento Ana & Lorenzo', cat: 'CASAMENTO', d: 'Filme do casamento ao ar livre, da cerimônia à festa.', loop: B + 'd7c3c6372b157fa0a5a6f33076bc90b0', src: B + '63c4a3777ddc0be99a30d292f04b718c', poster: B + 'ebc862d1f834f3e6b630a0db79f71387' },
-      { t: 'Xico Imóveis · Um pedaço da Europa', cat: 'EMPRESA', d: 'Imagens aéreas que mergulham do mapa até a Serra Gaúcha.', loop: B + '9f24e615984d3fa8e136e60c4bd56e22', src: B + '1e1efac88b0404f64372fa1fe27bcdaa', poster: B + 'c6418a5312378c6383a6a3cd796ff830' },
-      { t: 'Mister Breno', cat: 'EMPRESA', d: 'Reels de hambúrguer com cortes rápidos e close nos detalhes.', loop: B + 'a2cfff3104ead2d5d15620b8555e2117', src: B + '3efe0118949294f9dae5b0b7fed32ca8', poster: B + 'd1fa778e242af0e83be2b199740e81eb' },
-      { t: 'Sabores da Colônia', cat: 'EVENTO', d: 'Convite para o evento com imagens aéreas da serra.', loop: B + '694667893394c9dcdc69944e347ecbf5', src: B + '9b76dcb1533bb33dc52e65e05f8ec9d3', poster: B + '2027f7b59d8387363c9be88423d793bc' },
-      { t: 'Cabanas da Bia', cat: 'EMPRESA', d: 'Hospedagem na serra apresentada com roteiro emocional.', loop: B + 'b8fc66d6f1e6b80bf9708a694b5cfb21', src: B + '504a9671e2aae310b1ce3442ddfe8904', poster: B + 'c2d86aeb15121b1aeee6cc0ca3b5ebb1' },
-      { t: 'Casamento na igreja', cat: 'CASAMENTO', d: 'Making of, cerimônia e momentos com a família.', loop: B + 'b4fe296c990c8129e0d752fb2a03e463', src: B + '383b5159ff0485c8e1aa28fda5e6a8b7', poster: B + 'fc03edf0c12676873a935dbf65112f15' },
-      { t: 'Malharia Brilhante', cat: 'EMPRESA', d: 'A história da família contada pelos próprios donos.', loop: B + 'a782aa5f2de24632c9fb003ff6b53ac3', src: B + 'd60c9c4f9df6b552f5e3fc7e9aac9602', poster: B + '0551b83dcceb44dc2fafad41d7a7ed85' }
+      { t: 'Rota das Lavandas', cat: 'EMPRESA', d: 'Os campos roxos da Rota das Lavandas em um dos vídeos mais vistos da Cynder.', loop: B + 'dd290322de9218ce27063c5fb6817441', src: B + '537c9afabf0f55b173316a2e50954261', poster: B + '1a0b21b322c49c5ed7a8f6fa608d9db5' },
+      { t: 'Transportes Wittmann', cat: 'EMPRESA', d: 'Estradas, caminhões e uma história de família.', loop: B + '5dea9a30063aec434a6026037a2c383d', src: B + '6d24bdac9aab29a967801f99cdf64147', poster: B + '801b6d54b9dd303c1bccc697eddb93d1' },
+      { t: 'Magia do Natal 2025', cat: 'EVENTO', d: 'A Cynder contando cada detalhe do Natal de Nova Petrópolis.', loop: B + '08f7237463305d713f7c0f818dabdc0d', src: B + '7d9ebd4b02de5013c58f3f35c279278b', poster: B + '18aa39b3d101bb347c53910686f524aa' },
+      { t: 'Essa ferramenta vai salvar sua empresa', cat: 'CYNDER', d: 'Criatividade também é processo: a ferramenta que ajuda a criar mais e melhor.', loop: B + '60f04ce6ab61fe3ae4e58a20ad1310d3', src: B + 'b3f33b53b3e639a8c57c10b461df6fe7', poster: B + '142a08d4dda9381d82294ac5a0581977' },
+      { t: '5 sinais que vão mudar os vídeos da sua empresa', cat: 'CYNDER', d: 'Se você ainda faz vídeo do mesmo jeito de sempre, é hora de mudar.', loop: B + '915d46ef8748eb172e246e0df579e5bc', src: B + 'c20829365df01445ff49df99bf4a615b', poster: B + 'a0d547a5310da972847d39800e1bf940' },
+      { t: 'Perder a vergonha da câmera', cat: 'CYNDER', d: 'Cada tentativa te deixa mais confiante e natural na frente da câmera.', loop: B + 'f911a6421abb39fb7b1a709b45cc440d', src: B + '0e290225537894efaa7713cef8973a7f', poster: B + '3ea20224047f8abc5128794384df506d' },
+      { t: 'Uma equipe que cuida de tudo', cat: 'CYNDER', d: 'Roteiro, gravação, edição, anúncios e estratégia, enquanto você foca no negócio.', loop: B + '0d55af8a0f36fb86830183b6202c2b8a', src: B + '24bae6aed76275a2ec60209367bf0fb9', poster: B + 'a16215394ae303cfac2f8f173c303477' },
+      { t: 'Magia do Natal 2026 · Roteiro Gastronômico', cat: 'EVENTO', d: 'O sabor do Natal de Nova Petrópolis nos restaurantes da cidade.', loop: B + '1640fcd1564ae26ce7cb73e025c6801f', src: B + '6b1dafe6262d07a1467723efb5906c63', poster: B + 'acf1c360215f3ca11f243a880e7392ca' }
     ];
     const nV = videos.length;
     const step = 360 / nV;

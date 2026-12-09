@@ -615,6 +615,7 @@ Arraste para girar · clique em um vídeo para assistir
 <div style="font-size: 12px; font-weight: 500; letter-spacing: 0.32em; color: #A39E97">NAVEGUE</div>
 <a class="cy-link" href="#servicos" style="color: #F3EFE9; text-decoration: none">Serviços</a>
 <a class="cy-link" href="/trabalhos" style="color: #F3EFE9; text-decoration: none">Trabalhos</a>
+<a class="cy-link" href="/bastidores" style="color: #F3EFE9; text-decoration: none">Bastidores</a>
 <a class="cy-link" href="/casamentos" style="color: #F3EFE9; text-decoration: none">Casamentos</a>
 <a class="cy-link" href="/sobre" style="color: #F3EFE9; text-decoration: none">Sobre</a>
 <a class="cy-link" href="/contato" style="color: #F3EFE9; text-decoration: none">Contato</a>
@@ -1000,7 +1001,7 @@ class Component extends DCLogic {
       reelBorder: st.playing ? accent : '#2A2826',
       reelShadow: st.playing ? '0 0 0 4px rgba(244,69,15,0.2), 0 40px 120px -40px rgba(244,69,15,0.7)' : 'none',
       faixa: palavras.concat(palavras),
-      navItens: [['Início', '#topo'], ['Serviços', '#servicos'], ['Trabalhos', '/trabalhos'], ['Casamentos', '/casamentos'], ['Sobre', '/sobre'], ['Contato', '/contato']].map(([t, h]) => ({
+      navItens: [['Início', '#topo'], ['Serviços', '#servicos'], ['Trabalhos', '/trabalhos'], ['Bastidores', '/bastidores'], ['Casamentos', '/casamentos'], ['Sobre', '/sobre'], ['Contato', '/contato']].map(([t, h]) => ({
         t: t, href: h, cls: 'cy-navp' + (st.nav === t ? ' on' : ''),
         go: (ev) => {
           if (h.charAt(0) === '#') {

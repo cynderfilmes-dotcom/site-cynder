@@ -24,12 +24,13 @@ AMAP = json.load(open('/home/claude/export/amap.json'))
 PAGES = {
     'Main.dc.html': 'index.html',
     'Trabalhos.dc.html': 'trabalhos.html',
+    'Fotos.dc.html': 'fotos.html',
     'Casamentos.dc.html': 'casamentos.html',
     'Sobre.dc.html': 'sobre.html',
     'Contato.dc.html': 'contato.html',
     'Privacidade.dc.html': 'privacidade.html',
 }
-CLEAN = {'index.html': '/', 'trabalhos.html': '/trabalhos', 'casamentos.html': '/casamentos',
+CLEAN = {'index.html': '/', 'trabalhos.html': '/trabalhos', 'fotos.html': '/fotos', 'casamentos.html': '/casamentos',
          'sobre.html': '/sobre', 'contato.html': '/contato', 'privacidade.html': '/privacidade'}
 
 

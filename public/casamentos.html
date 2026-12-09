@@ -198,14 +198,14 @@ header>div>a img{height:28px !important}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 28px; width: 100%">
 <sc-for list="{{filmes}}" as="f" hint-placeholder-count="3">
-<a class="cy-film" href="{{f.link}}" target="_blank" rel="noopener" style="flex: 0 1 360px; width: 360px; max-width: 100%; display: block; text-decoration: none; color: #F3EFE9; border-radius: 28px; overflow: hidden; position: relative; aspect-ratio: 9 / 14; background: #060505">
+<a class="cy-film" href="{{f.link}}" target="_blank" rel="noopener" onClick="{{ f.abrir }}" style="flex: 0 1 270px; width: 270px; max-width: 100%; display: block; text-decoration: none; color: #F3EFE9; border-radius: 28px; overflow: hidden; position: relative; aspect-ratio: 9 / 14; background: #060505">
 <img src="{{f.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,5,5,0) 45%, rgba(6,5,5,0.88) 100%)"></span>
 <span class="cy-play" style="position: absolute; left: 50%; top: 42%; margin: -32px 0 0 -32px; width: 64px; height: 64px; border-radius: 999px; background: #F4450F; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></span>
 <span style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{f.t}}</span>
 <span style="font-size: 14px; color: #C9C4BC">{{f.d}}</span>
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #FF6A3D; margin-top: 4px">ASSISTIR NO INSTAGRAM →</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #FF6A3D; margin-top: 4px">{{f.cta}}</span>
 </span>
 </a>
 </sc-for>
@@ -254,6 +254,17 @@ header>div>a img{height:28px !important}
 </div>
 </section>
 
+<sc-if value="{{ filmeAberto }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{filmeAtual.t}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(6,5,5,0.92); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<button type="button" aria-label="Fechar" onClick="{{ fecharFilme }}" style="position: absolute; inset: 0; background: transparent; border: 0; cursor: pointer"></button>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<video src="{{filmeAtual.video}}" poster="{{filmeAtual.img}}" controls="" autoplay="" playsinline="" preload="auto" style="display: block; height: min(82vh, 860px); max-width: 92vw; aspect-ratio: 9 / 16; object-fit: contain; background: #050505; border-radius: 24px; border: 1px solid #F4450F; box-shadow: 0 0 0 6px rgba(244,69,15,0.18), 0 40px 140px -30px rgba(244,69,15,0.8)"></video>
+<span style="color: #F3EFE9; font-size: 20px; font-weight: 800; letter-spacing: -0.01em">{{filmeAtual.t}}</span>
+<button type="button" aria-label="Fechar vídeo" onClick="{{ fecharFilme }}" style="position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #F4450F; color: #050505; font-size: 22px; font-weight: 800; cursor: pointer; font-family: inherit">×</button>
+</div>
+</div>
+</sc-if>
+
 <footer style="background: #060505; color: #A39E97">
 <div style="max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
 <a href="/" aria-label="Voltar para a home" style="display: inline-flex; align-self: flex-start"><img src="/assets/19400092513bf2d17539bf1791fc37e4.png" alt="Cynder Filmes" style="height: 32px; width: auto"></a>
@@ -268,7 +279,7 @@ header>div>a img{height:28px !important}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { foto: 0, momentos: { 'Cerimônia': true, 'Festa': true }, pulse: false, passo: 0, coracoes: [] };
+    this.state = { foto: 0, momentos: { 'Cerimônia': true, 'Festa': true }, pulse: false, passo: 0, coracoes: [], filme: -1 };
   }
   componentWillUnmount() { clearTimeout(this.tp); clearTimeout(this.th); }
   renderVals() {
@@ -322,6 +333,13 @@ class Component extends DCLogic {
         textStyle: on ? 'color: #C9C4BC;' : 'color: #4A4744;'
       };
     });
+        const filmesBase = [
+        { t: 'Matilde e Diego', d: 'O filme completo do casamento', img: '/assets/006277d9484f75da6db6f7cea1c4a13d.jpg', link: 'https://www.instagram.com/reel/DXcw4NPAQhT/', cta: 'ASSISTIR NO INSTAGRAM →' },
+        { t: 'Cerimônia', d: 'Filme de casamento · Ângela e Andersson', img: '/assets/563ca4bdf93b44ff8c1188a6f4071d34.jpg', link: 'https://www.instagram.com/reel/DQE5Q26jbYK/', cta: 'ASSISTIR NO INSTAGRAM →' },
+        { t: 'Ângela e Andersson', d: 'Imagens aéreas ao pôr do sol', img: '/assets/8258975d259e275638224f7972f3f6c0.jpg', link: 'https://www.instagram.com/reel/DQpggguiYQK/', cta: 'ASSISTIR NO INSTAGRAM →' },
+        { t: 'Ana e Lorenzo', d: 'Filme de casamento', img: '/assets/ebc862d1f834f3e6b630a0db79f71387.jpg', link: 'https://www.instagram.com/reel/DP4LN7iDiXZHVzpOQYZM1HSWTR2xiuFs5TA0fE0/', cta: 'ASSISTIR NO INSTAGRAM →' }
+      ];
+    const filmesLista = filmesBase.map((f, i) => ({ ...f, abrir: (e) => { if (!f.video) return; try { e.preventDefault(); } catch (x) {} this.setState({ filme: i }); } }));
     return {
       irServicos: () => { try { sessionStorage.setItem('cyGoto', 'servicos'); } catch (e) {} },
       zap: 'https://wa.me/5554994270505?text=' + encodeURIComponent('Olá, Cynder! Vamos casar e queremos conversar sobre o filme do nosso casamento.'),
@@ -339,11 +357,10 @@ class Component extends DCLogic {
       qtdMomentos: String(qtd),
       momentosTxt: qtd === 0 ? 'Escolha os momentos do seu filme.' : (qtd === 1 ? 'momento escolhido.' : 'momentos escolhidos para o seu filme.'),
       contadorPulse: st.pulse ? 'scale(1.35)' : 'scale(1)',
-      filmes: [
-        { t: 'Cerimônia', d: 'Filme de casamento · Ângela e Andersson', img: '/assets/563ca4bdf93b44ff8c1188a6f4071d34.jpg', link: 'https://www.instagram.com/reel/DQE5Q26jbYK/' },
-        { t: 'Ângela e Andersson', d: 'Imagens aéreas ao pôr do sol', img: '/assets/8258975d259e275638224f7972f3f6c0.jpg', link: 'https://www.instagram.com/reel/DQpggguiYQK/' },
-        { t: 'Ana e Lorenzo', d: 'Filme de casamento', img: '/assets/ebc862d1f834f3e6b630a0db79f71387.jpg', link: 'https://www.instagram.com/reel/DP4LN7iDiXZHVzpOQYZM1HSWTR2xiuFs5TA0fE0/' }
-      ],
+      filmes: filmesLista,
+      filmeAberto: st.filme >= 0,
+      filmeAtual: st.filme >= 0 ? filmesLista[st.filme] : { t: '', video: '', img: '' },
+      fecharFilme: () => this.setState({ filme: -1 }),
       passos: passos
     };
   }

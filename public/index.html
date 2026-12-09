@@ -180,6 +180,12 @@ a{color:#C2370A}a:hover{color:#050505}
 .cy-play:hover{transform:scale(1.1);box-shadow:0 0 0 10px rgba(244,69,15,.2)}
 .cy-card{transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, background .35s ease, color .35s ease, border-color .35s ease}
 .cy-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(5,5,5,.35);border-color:#F4450F !important}
+.cy-rv{opacity:0;transform:translateY(28px) scale(.98)}
+.cy-rv[data-on]{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms), box-shadow .3s ease, background .35s ease, color .35s ease, border-color .35s ease}
+.cy-rv[data-on]:hover{transform:translateY(-6px);transition-delay:0ms}
+@media (max-width:980px){.cy-sgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:640px){.cy-sgrid{grid-template-columns:1fr !important}}
+@media (prefers-reduced-motion: reduce){.cy-rv{opacity:1 !important;transform:none !important}}
 .cy-reel{transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease}
 .cy-reel:hover{transform:perspective(900px) rotateY(-7deg) rotateX(3deg) translateY(-6px);box-shadow:24px 30px 60px -30px rgba(5,5,5,.6)}
 .cy-reel .cy-play{opacity:0;transform:scale(.6)}
@@ -329,7 +335,7 @@ Arraste para girar · clique em um vídeo para assistir
 <section class="cy-dsec" style="background: #060505; padding: 0 32px 104px">
 <div class="cy-ddeco" aria-hidden="true"><div class="cy-st l1"></div><div class="cy-st l2"></div><div class="cy-st l3"></div><div class="cy-vig"></div></div>
 <div class="cy-in" style="max-width: 1240px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: #1A1918; border: 1px solid {{reelBorder}}; aspect-ratio: 16 / 9; position: relative; transition: border-color .4s ease, box-shadow .4s ease; box-shadow: {{reelShadow}}">
-<video data-src="/assets/efd32c9b5c6310f4a7f4d47cc865c4d3.mp4" poster="/assets/f4ab6316b76ffcabb3a89925fad81db6.jpg" preload="none" muted="" loop="" playsinline="" onCanPlay="{{ grabReel }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s ease; {{reelFilter}}"></video>
+<video data-src="/assets/141cdb5d101b8e1a2bc1d2565e57d2cb.mp4" poster="/assets/cc38599366653adee8faf4f0f40aef1e.jpg" preload="none" muted="" loop="" playsinline="" onCanPlay="{{ grabReel }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s ease; {{reelFilter}}"></video>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: {{reelVeil}}; transition: background .6s ease">
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}">
 <div style="font-size: clamp(36px, 6vw, 88px); font-weight: 900; letter-spacing: -0.04em; color: #F3EFE9; text-align: center; line-height: 0.95">SHOWREEL <span style="color: {{accent}}">2026</span></div>
@@ -366,9 +372,9 @@ Arraste para girar · clique em um vídeo para assistir
 </div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4A4744; max-width: 420px">Clique em um serviço para ver tudo o que está incluso.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start">
+<div class="cy-sgrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start">
 <sc-for list="{{servicos}}" as="s" hint-placeholder-count="6">
-<button type="button" class="cy-card" aria-expanded="{{s.expanded}}" onClick="{{ s.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 240px; box-sizing: border-box; width: 100%; {{s.cardStyle}}">
+<button type="button" class="cy-card cy-rv" aria-expanded="{{s.expanded}}" onClick="{{ s.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 240px; box-sizing: border-box; width: 100%; --d: {{s.delay}}ms; {{s.cardStyle}}">
 <span style="display: flex; align-items: center; justify-content: space-between; width: 100%">
 <span style="width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; box-sizing: border-box; transition: all .35s ease; {{s.badgeStyle}}">{{s.n}}</span>
 <span aria-hidden="true" style="font-size: 28px; font-weight: 400; transition: transform .35s ease; {{s.plusStyle}}">+</span>
@@ -688,6 +694,16 @@ class Component extends DCLogic {
           });
         }, { rootMargin: '250px 0px' });
       }
+      if (!this._rv && typeof IntersectionObserver !== 'undefined') {
+        this._rv = new IntersectionObserver((ents) => {
+          ents.forEach((en) => { if (en.isIntersecting) { en.target.setAttribute('data-on', '1'); this._rv.unobserve(en.target); } });
+        }, { threshold: 0.15 });
+      }
+      document.querySelectorAll('.cy-rv:not([data-on])').forEach((el) => {
+        if (el.dataset.rvq) return;
+        if (!this._rv) { el.setAttribute('data-on', '1'); return; }
+        el.dataset.rvq = '1'; this._rv.observe(el);
+      });
       document.querySelectorAll('video[data-src]').forEach((v) => {
         if (v.dataset.io) return;
         v.dataset.io = '1';
@@ -700,7 +716,7 @@ class Component extends DCLogic {
     this._scanT = setTimeout(() => { this._scanT = null; this.lazyScan(); }, 200);
   }
   componentWillUnmount() {
-    try { if (this._io) this._io.disconnect(); } catch (e) {}
+    try { if (this._io) this._io.disconnect(); if (this._rv) this._rv.disconnect(); } catch (e) {}
     clearInterval(this.timer); clearInterval(this.ltimer);
     clearTimeout(this.t1); clearTimeout(this.t2);
   }
@@ -728,16 +744,17 @@ class Component extends DCLogic {
     const videos = [
       { t: 'Rota das Lavandas', cat: 'EMPRESA', d: 'Os campos roxos da Rota das Lavandas no vídeo mais visto da Cynder.', loop: '/assets/dd290322de9218ce27063c5fb6817441.mp4', src: '/assets/537c9afabf0f55b173316a2e50954261.mp4', poster: '/assets/1a0b21b322c49c5ed7a8f6fa608d9db5.jpg' },
       { t: 'Cabanas da Bia', cat: 'EMPRESA', d: 'Um lugar que parece ter saído de um sonho, pertinho de Gramado.', loop: '/assets/f5d1864744a2ea0f8838f06f23b24c7e.mp4', src: '/assets/bef6d7bb68db9afed0eaae3f6404a790.mp4', poster: '/assets/a9b59bcf56031f9632b83da3004d8f2e.jpg' },
-      { t: 'Mister Breno', cat: 'EMPRESA', d: 'Venha viver uma experiência única.', loop: '/assets/ca2995be3203472cbae80c7279735690.mp4', src: '/assets/615df5376abefaf9f945fad09d33be73.mp4', poster: '/assets/780775a3e8ec64f578fd565021595f0a.jpg' },
-      { t: 'Termocasa', cat: 'EMPRESA', d: 'Fogão com chapa de vitrocerâmica, sem medo: a dúvida respondida.', loop: '/assets/14519508b0b82ba2227c371183fa49f4.mp4', src: '/assets/33052a52b10eab66979bdc177d4db45a.mp4', poster: '/assets/0c32de4e162adaebfea216211e6ba040.jpg' },
-      { t: 'Floricultura Exemplo', cat: 'EMPRESA', d: 'Humor: era só pra pegar umas coisinhas na floricultura.', loop: '/assets/6ac1402a77222abc85f052d91de9b7af.mp4', src: '/assets/817a0c1cee078cd36ab89730ed18b4e3.mp4', poster: '/assets/a0b1a99719067d2aa90dabf67424e5ce.jpg' },
+      { t: 'Xico Imóveis · Nova Petrópolis', cat: 'IMÓVEIS', d: 'Do portal ao vale: Nova Petrópolis vista de cima.', loop: '/assets/5ca57cc940ea476a5ead4d9bb2ec56d3.mp4', src: '/assets/e73652052c2ad70cc813869534e77934.mp4', poster: '/assets/c6797e9858b9fed038af4c0f7bad309f.jpg' },
+      { t: 'Pousada Janela do Vale', cat: 'HOSPEDAGEM', d: 'A 20 minutos de Gramado, com vista para o vale.', loop: '/assets/ee4bd3c8d53e89a7ce8363c3800065d6.mp4', src: '/assets/482fadb20c586628aa6a3eb6ccd20727.mp4', poster: '/assets/a25f682c41dbdb05c1cea4ee24eba120.jpg' },
       { t: 'Festival Sabores da Colônia', cat: 'EVENTO', d: 'Cobertura do festival com imagens aéreas da cidade.', loop: '/assets/694667893394c9dcdc69944e347ecbf5.mp4', src: '/assets/9b76dcb1533bb33dc52e65e05f8ec9d3.mp4', poster: '/assets/2027f7b59d8387363c9be88423d793bc.jpg' },
-      { t: 'Mercado Marina · Natal', cat: 'EMPRESA', d: 'Campanha de Natal com produtos da padaria feitos com carinho.', loop: '/assets/035ba8175ab14d726df74b8fb4075857.mp4', src: '/assets/8f4be5799b1254d0a62b602f7f6f987a.mp4', poster: '/assets/9248e0cee15f5ad0977b09212f6cf9ef.jpg' },
-      { t: 'Kny & Advogados', cat: 'EMPRESA', d: 'Auxílio-doença pelo Meu INSS, explicado passo a passo.', loop: '/assets/61edecb2df30563d39b3c5e354e949f6.mp4', src: '/assets/b1ee10c825a73222f9c25ffcf0a55369.mp4', poster: '/assets/497e0a8aca33fb934eda4dc03c5e0fd9.jpg' }
+      { t: 'Mercado Marina · com o Dr. Nataniel', cat: 'EMPRESA', d: 'A Marina recebe o Dr. Nataniel Viuniski para uma conversa no mercado.', loop: '/assets/dc3b097caacdc635ce6ce1324b676140.mp4', src: '/assets/8226af573c70a86a26c97f3fc4366543.mp4', poster: '/assets/1d88c34436ebe4b463dfb013522d390c.jpg' },
+      { t: 'Galeria Imigrante', cat: 'EMPRESA', d: 'Você já ouviu falar neste lugar? Onde histórias se cruzam em Nova Petrópolis.', loop: '/assets/fc865a7ef0df7de6eb257f7f45f4b5a1.mp4', src: '/assets/170129b24e473ef78cd8d57c5aa7dfb6.mp4', poster: '/assets/aa44211e243501c10b2ed0a0e4ee7c6b.jpg' },
+      { fora3d: true, t: 'Kny & Advogados', cat: 'EMPRESA', d: 'Auxílio-doença pelo Meu INSS, explicado passo a passo.', loop: '/assets/61edecb2df30563d39b3c5e354e949f6.mp4', src: '/assets/b1ee10c825a73222f9c25ffcf0a55369.mp4', poster: '/assets/497e0a8aca33fb934eda4dc03c5e0fd9.jpg' }
     ];
     const nV = videos.length;
-    const step = 360 / nV;
-    const anel = videos.map((v, i) => ({ ...v, ang: (i * step).toFixed(2) + 'deg', open: () => { if (st.moved < 6) this.setState({ aberto: i }); } }));
+    const no3d = videos.map((v, i) => ({ v, i })).filter((x) => !x.v.fora3d);
+    const step = 360 / no3d.length;
+    const anel = no3d.map((x, k) => ({ ...x.v, ang: (k * step).toFixed(2) + 'deg', open: () => { if (st.moved < 6) this.setState({ aberto: x.i }); } }));
     const tiltX = st.hover ? ((st.my - 45) / 50) * -10 : -6;
     const idx = st.aberto;
 
@@ -876,7 +893,9 @@ class Component extends DCLogic {
       ['Capas e legendas atraentes', 'Calendário de postagens', 'Publicação programada'],
       ['Campanhas no Facebook e Instagram', 'Segmentação de público', 'Ajustes para maximizar resultado'],
       ['Eventos corporativos, sociais e culturais', 'Entrega rápida para as redes', 'Cobertura completa do evento'],
-      ['Fotos de produtos e ambientes', 'Retratos da equipe e da marca', 'Fotos de eventos e casamentos']
+      ['Fotos de produtos e ambientes', 'Retratos da equipe e da marca', 'Fotos de eventos e casamentos'],
+      ['Making of, cerimônia e festa', 'Filme completo e versão curta para as redes', 'Imagens aéreas do grande dia'],
+      ['Tomadas aéreas em alta qualidade', 'Piloto com experiência', 'Ideal para turismo, empreendimentos e eventos']
     ];
     const base = [
       { t: 'Ideias e roteiros', d: 'Conceitos criativos e roteiros alinhados ao seu público e aos seus objetivos.' },
@@ -885,12 +904,14 @@ class Component extends DCLogic {
       { t: 'Gestão de postagens', d: 'Da capa e legenda ao gerenciamento das postagens nas redes sociais.' },
       { t: 'Tráfego pago', d: 'Campanhas otimizadas no Meta para visibilidade, engajamento e vendas.' },
       { t: 'Cobertura de eventos', d: 'Equipe especializada para registrar grandes eventos com agilidade e qualidade.' },
-      { t: 'Fotografia', d: 'Também fotografamos quando você precisar: produtos, ambientes, equipe, eventos e casamentos.' }
+      { t: 'Fotografia', d: 'Também fotografamos quando você precisar: produtos, ambientes, equipe, eventos e casamentos.' },
+      { t: 'Filmes de casamento', d: 'Do primeiro olhar à última música: um filme para reviver o grande dia para sempre.' },
+      { t: 'Imagens com drone', d: 'Vistas aéreas que mostram o tamanho e a beleza do seu negócio, destino ou evento.' }
     ];
     const servicos = base.map((s, i) => {
       const on = st.servico === i;
       return {
-        n: String(i + 1), t: s.t, d: s.d, inclui: inclui[i], ativo: on, expanded: on ? 'true' : 'false',
+        n: String(i + 1).padStart(2, '0'), delay: (i % 3) * 90 + Math.floor(i / 3) * 60, t: s.t, d: s.d, inclui: inclui[i], ativo: on, expanded: on ? 'true' : 'false',
         pick: () => this.setState({ servico: on ? -1 : i }),
         cardStyle: on ? 'background: #060505; color: #F3EFE9; border: 1px solid ' + accent + '; box-shadow: 0 0 0 4px rgba(244,69,15,0.18), 0 30px 60px -30px rgba(244,69,15,0.8);' : 'background: #FFFFFF; color: #050505; border: 1px solid #DCD6CC;',
         badgeStyle: on ? 'background: ' + accent + '; color: #050505; border: 3px solid ' + accent + ';' : 'background: transparent; color: #050505; border: 3px solid ' + accent + ';',
@@ -922,7 +943,7 @@ class Component extends DCLogic {
       { nome: 'Eduarda Seibt', cargo: 'Sócia proprietária', img: '/assets/fa802b7820246af265ad262cbd9e7136.jpg' },
       { nome: 'Claus Kny', cargo: 'Sócio proprietário', img: '/assets/ad54f636db6613d7f131072801f35da8.jpg' },
       { nome: 'Kelvin Blankenburg', cargo: 'Editor de vídeos', img: '/assets/5af3b9b29cd0866c88d3b0293c8584bb.jpg' },
-      { nome: 'Leonardo Weippert', cargo: 'Filmmaker e editor', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20188%20188%27%3E%3Crect%20width%3D%27188%27%20height%3D%27188%27%20fill%3D%27%231A1918%27%2F%3E%3Ctext%20x%3D%2794%27%20y%3D%27118%27%20text-anchor%3D%27middle%27%20font-family%3D%27Archivo%2CArial%2Csans-serif%27%20font-size%3D%2778%27%20font-weight%3D%27800%27%20fill%3D%27%23F4450F%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E' },
+      { nome: 'Leonardo Weippert', cargo: 'Filmmaker e editor', img: '/assets/7a51c53f31f41c1ef2783229c5be418f.jpg' },
       { nome: 'Gilberto Kny', cargo: 'Financeiro', img: '/assets/d296cb950e6d068d8cc2414ec5478fd1.jpg' }
     ];
 
